@@ -9,13 +9,13 @@ import {
   pluralize,
 } from '@/utils/format';
 
+import { AgeRatingFact } from './RegionalDetails';
+
 /** Name lists can run long – give them the full card width on mobile instead of a cramped half. */
 const WIDE_FACTS = new Set(['Production', 'Network', 'Created by']);
 
 interface Props {
   media: MediaWithDetails;
-  /** e.g. "15 (United Kingdom)". */
-  ageRating?: string | null;
 }
 
 /** First few names of a list, e.g. production companies. */
@@ -60,11 +60,8 @@ function getFacts(media: MediaWithDetails): [label: string, value: string | null
 }
 
 /** "Details" card: the facts that don't fit in the hero. Unknown values are left out. */
-export default function MediaFacts({ media, ageRating = null }: Props) {
-  const facts = [...getFacts(media), ['Age rating', ageRating] as [string, string | null]].filter(
-    (fact): fact is [string, string] => Boolean(fact[1]),
-  );
-  if (facts.length === 0) return null;
+export default function MediaFacts({ media }: Props) {
+  const facts = getFacts(media).filter((fact): fact is [string, string] => Boolean(fact[1]));
 
   return (
     <section
@@ -84,6 +81,8 @@ export default function MediaFacts({ media, ageRating = null }: Props) {
             <dd className="mt-[4px] text-[15px] leading-[1.45] text-white">{value}</dd>
           </div>
         ))}
+        {/* The visitor's country's rating: known in the browser (the page is cached). */}
+        <AgeRatingFact className="min-w-0" />
       </dl>
     </section>
   );

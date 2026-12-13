@@ -3,11 +3,11 @@
 import clsx from 'clsx';
 import { ArrowRight, Shuffle } from 'lucide-react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 import { buttonClass } from '@/components/ui/buttonStyles';
+import Link from '@/components/ui/IntentLink';
 import { prefersReducedMotion } from '@/utils/motion';
 
 import PosterFan from './PosterFan';

@@ -1,6 +1,5 @@
-import Link from 'next/link';
-
 import SectionHeading from '@/components/Navigation/SectionHeading';
+import Link from '@/components/ui/IntentLink';
 import ScrollRow from '@/components/ui/ScrollRow';
 import { ROUTES } from '@/constants/route';
 import { Credits } from '@/types/cast';

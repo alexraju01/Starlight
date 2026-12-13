@@ -167,5 +167,7 @@ declare global {
   interface Window {
     /** Set once the YouTube IFrame API script has loaded. */
     YT?: YTNamespace;
+    /** Called by the YouTube IFrame API script once `YT` is ready. */
+    onYouTubeIframeAPIReady?: () => void;
   }
 }

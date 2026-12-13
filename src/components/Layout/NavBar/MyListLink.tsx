@@ -2,9 +2,9 @@
 
 import clsx from 'clsx';
 import { Bookmark } from 'lucide-react';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+import Link from '@/components/ui/IntentLink';
 import { ROUTES } from '@/constants/route';
 import { useMyList } from '@/hooks/useLibrary';
 

@@ -1,5 +1,4 @@
 import { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
@@ -10,6 +9,7 @@ import TopTenRow from '@/components/Genre/TopTenRow';
 import SectionHeading from '@/components/Navigation/SectionHeading';
 import GridSkeleton from '@/components/Skeletons/GridSkeleton';
 import { buttonClass } from '@/components/ui/buttonStyles';
+import Link from '@/components/ui/IntentLink';
 import { SegmentedLinks } from '@/components/ui/Segmented';
 import { DEFAULT_SORT, SORT_OPTIONS, SortOption, parseSort } from '@/constants/browse';
 import { moodOf } from '@/constants/genreMoods';

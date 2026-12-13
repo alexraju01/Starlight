@@ -1,6 +1,5 @@
-import Link from 'next/link';
-
 import ImageWithFallback from '@/components/ui/ImageWithFallback';
+import Link from '@/components/ui/IntentLink';
 import { ROUTES } from '@/constants/route';
 import { Season } from '@/types/seasons';
 import { formatYear, pluralize } from '@/utils/format';

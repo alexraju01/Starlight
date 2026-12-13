@@ -1,44 +1,35 @@
 import { ChevronDown, Star } from 'lucide-react';
 import Image from 'next/image';
-import Link from 'next/link';
 
 import SaveButton from '@/components/Library/SaveButton';
 import { buttonClass } from '@/components/ui/buttonStyles';
 import ExpandableText from '@/components/ui/ExpandableText';
+import Link from '@/components/ui/IntentLink';
 import { ROUTES } from '@/constants/route';
 import { MediaMode } from '@/types';
-import { WatchOptions } from '@/types';
 import { MediaWithDetails } from '@/types/global';
 import { formatCount, formatMediaRuntime, formatYear, pluralize } from '@/utils/format';
 import { getImageUrl } from '@/utils/image/getImageUrl';
-import { displayName, getMediaDate } from '@/utils/media';
+import { ListItem, displayName, getMediaDate } from '@/utils/media';
 
+import { AgeRatingBadge } from './RegionalDetails';
 import TrailerButton from './TrailerButton';
 import WatchSummary from './WatchSummary';
-
-import type { Certification } from '@/utils/certification';
 
 interface Props {
   media: MediaWithDetails;
   mediaMode: MediaMode;
   /** Show the "More like this" jump link. */
   hasSimilar: boolean;
-  watchOptions: WatchOptions | null;
-  /** Age rating for the visitor's country (or a fallback country). */
-  certification: Certification | null;
+  /** Slim copy of the title for the My List button (the full details stay on the server). */
+  libraryTitle: ListItem;
 }
 
 /**
  * Poster, title, facts, genres, overview and actions. One grid: on mobile the details run
  * full width under [poster | title]; on desktop the poster spans both rows beside them.
  */
-export default function MediaDetailsPanel({
-  media,
-  mediaMode,
-  hasSimilar,
-  watchOptions,
-  certification,
-}: Props) {
+export default function MediaDetailsPanel({ media, mediaMode, hasSimilar, libraryTitle }: Props) {
   const title = displayName(media);
   const isTv = media.media_type === MediaMode.TV;
   const poster = getImageUrl(media.poster_path, 'poster', 'w500');
@@ -90,20 +81,7 @@ export default function MediaDetailsPanel({
               <span className="text-white/45">({formatCount(media.vote_count)} votes)</span>
             </li>
           )}
-          {certification && (
-            <li className="flex items-center gap-[12px]">
-              {hasRating && (
-                <span aria-hidden="true" className="size-[4px] rounded-full bg-white/30" />
-              )}
-              <span
-                title={`Age rating (${certification.region})`}
-                className="rounded-[4px] border border-white/40 px-[6px] py-[1px] text-[12px] leading-[1.4] font-semibold text-white lg:text-[13px]"
-              >
-                <span className="sr-only">Rated </span>
-                {certification.rating}
-              </span>
-            </li>
-          )}
+          <AgeRatingBadge afterRating={hasRating} />
           {facts.map((fact) => (
             <li key={fact} className="flex items-center gap-[12px]">
               <span aria-hidden="true" className="size-[4px] rounded-full bg-white/30" />
@@ -146,7 +124,7 @@ export default function MediaDetailsPanel({
 
         <div className="flex flex-col gap-[12px] pt-[4px] sm:flex-row">
           <TrailerButton mediaMode={mediaMode} id={media.id} title={title} />
-          <SaveButton media={media} variant="full" />
+          <SaveButton title={libraryTitle} variant="full" />
           {hasSimilar && (
             <a href="#similar" className={buttonClass('ghost', 'lg', 'backdrop-blur-md')}>
               More like this
@@ -155,7 +133,7 @@ export default function MediaDetailsPanel({
           )}
         </div>
 
-        {watchOptions && <WatchSummary options={watchOptions} />}
+        <WatchSummary />
       </div>
     </div>
   );

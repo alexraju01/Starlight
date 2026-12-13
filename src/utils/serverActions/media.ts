@@ -1,11 +1,12 @@
 'use server';
 
 import { parseSort } from '@/constants/browse';
-import { GenreIds } from '@/types';
+import { GenreIds, PersonSummary, WatchOptions } from '@/types';
 import { MediaWithDetails } from '@/types/global';
 import { MediaMode } from '@/types/mediaMode';
 import { api } from '@/utils/api';
 import { logError } from '@/utils/logger';
+import { isRegionCode } from '@/utils/region';
 
 import { MAX_PAGE, MAX_QUERY_LENGTH, isMediaMode, isPositiveInt } from './validate';
 
@@ -83,5 +84,46 @@ export async function getRecommendationsAction(
   } catch (error) {
     logError('getRecommendationsAction', error);
     return [];
+  }
+}
+
+/** "Where to watch" in another country, for visitors outside the UK (pages are cached for the UK). */
+export async function getWatchOptionsAction(
+  mediaMode: MediaMode,
+  id: number,
+  region: string,
+): Promise<WatchOptions | null> {
+  if (!isMediaMode(mediaMode) || !isPositiveInt(id) || !isRegionCode(region)) return null;
+  return api.media.getWatchOptions(mediaMode, id, region);
+}
+
+/** Navbar dropdown sizes: the suggestions the dropdown has room for. */
+const SUGGESTED_TITLES = 5;
+const SUGGESTED_PEOPLE = 3;
+
+/**
+ * Navbar search suggestions in one request: the top titles, and people with a photo
+ * (name-only matches like "Dune Landenberg" for "dune" are noise here; the People page
+ * search still finds everyone). If only the people search fails, titles still come back.
+ */
+export async function getSearchSuggestionsAction(
+  query: string,
+): Promise<{ titles: MediaWithDetails[]; people: PersonSummary[] }> {
+  if (typeof query !== 'string') return { titles: [], people: [] };
+  const trimmed = query.trim().slice(0, MAX_QUERY_LENGTH);
+  if (trimmed.length < 2) return { titles: [], people: [] };
+
+  try {
+    const [titles, people] = await Promise.all([
+      api.media.search(trimmed),
+      api.person.search(trimmed).catch(() => []),
+    ]);
+    return {
+      titles: titles.slice(0, SUGGESTED_TITLES),
+      people: people.filter((p) => p.profilePath).slice(0, SUGGESTED_PEOPLE),
+    };
+  } catch (error) {
+    logError('getSearchSuggestionsAction', error);
+    throw new Error('Search is unavailable right now');
   }
 }

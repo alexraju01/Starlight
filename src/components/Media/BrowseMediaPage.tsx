@@ -1,9 +1,9 @@
-import Link from 'next/link';
 import { Suspense } from 'react';
 
 import PageHeader from '@/components/Layout/PageHeader';
 import GridSkeleton from '@/components/Skeletons/GridSkeleton';
 import { buttonClass } from '@/components/ui/buttonStyles';
+import Link from '@/components/ui/IntentLink';
 import { SORT_OPTIONS, SortOption, parseSort } from '@/constants/browse';
 import { Genre } from '@/types';
 import { MediaMode } from '@/types/mediaMode';

@@ -3,11 +3,11 @@
 import clsx from 'clsx';
 import { ChevronDown, ImageOff } from 'lucide-react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { useState } from 'react';
 
 import SectionHeading from '@/components/Navigation/SectionHeading';
 import { buttonClass } from '@/components/ui/buttonStyles';
+import Link from '@/components/ui/IntentLink';
 import { SegmentedButtons } from '@/components/ui/Segmented';
 import { ROUTES } from '@/constants/route';
 import { MediaMode } from '@/types/mediaMode';

@@ -1,9 +1,9 @@
 'use client';
 
 import Fuse from 'fuse.js';
-import Link from 'next/link';
 import { useMemo, useSyncExternalStore } from 'react';
 
+import Link from '@/components/ui/IntentLink';
 import { TOP_LEVEL_ROUTES } from '@/constants/route';
 import { stripLeadingSlash } from '@/utils/stringUtils';
 

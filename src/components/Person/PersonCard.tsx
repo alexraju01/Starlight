@@ -1,6 +1,5 @@
-import Link from 'next/link';
-
 import PersonAvatar from '@/components/Media/CastContainer/PersonAvatar';
+import Link from '@/components/ui/IntentLink';
 import { ROUTES } from '@/constants/route';
 import { PersonSummary } from '@/types';
 

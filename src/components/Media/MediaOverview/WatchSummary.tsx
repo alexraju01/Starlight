@@ -1,8 +1,12 @@
+'use client';
+
 import { ChevronDown } from 'lucide-react';
 import Image from 'next/image';
 
-import { WatchKind, WatchOptions } from '@/types';
+import { WatchKind } from '@/types';
 import { getImageUrl } from '@/utils/image/getImageUrl';
+
+import { useRegionalDetails } from './RegionalDetails';
 
 const VERB: Record<WatchKind, string> = {
   stream: 'Stream on',
@@ -12,8 +16,10 @@ const VERB: Record<WatchKind, string> = {
 };
 
 /** "Stream on HBO Max +2" pill in the hero; jumps to the full "Where to watch" section. */
-export default function WatchSummary({ options }: { options: WatchOptions }) {
-  const [best] = options.groups;
+export default function WatchSummary() {
+  const { watchOptions } = useRegionalDetails();
+  if (!watchOptions) return null;
+  const [best] = watchOptions.groups;
   // Name the service itself, not an add-on ("HBO Max", not "HBO Max Amazon Channel").
   const provider =
     best.providers.find((p) => !/channel|with ads/i.test(p.name)) ?? best.providers[0];

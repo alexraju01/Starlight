@@ -6,13 +6,33 @@ import { getSeasonCountsAction } from '@/utils/serverActions/seasonCounts';
 
 /*
  * Season counts for TV cards, loaded after the page renders (lists don't include them).
- * One shared store for the whole session: each grid or row requests its missing ids in a
- * single call, and every card reads its own count – so counts survive navigation and each
- * show is only ever asked for once.
+ * One shared store for the whole session: every row and grid on a page queues its missing
+ * ids, the queue goes out as one call, and every card reads its own count – so counts
+ * survive navigation and each show is only ever asked for once.
  */
 const counts = new Map<number, number>();
 const requested = new Set<number>();
 const listeners = new Set<() => void>();
+
+/** The most ids the server accepts per call (see `getSeasonCountsAction`). */
+const MAX_IDS_PER_CALL = 60;
+let queue: number[] = [];
+
+/** Sends everything queued during this render as one call (or a few, if it's very long). */
+function flush() {
+  const ids = queue;
+  queue = [];
+  for (let i = 0; i < ids.length; i += MAX_IDS_PER_CALL) {
+    const chunk = ids.slice(i, i + MAX_IDS_PER_CALL);
+    getSeasonCountsAction(chunk)
+      .then((result) => {
+        Object.entries(result).forEach(([id, count]) => counts.set(Number(id), count));
+        listeners.forEach((listener) => listener());
+      })
+      // Allow a retry on a later render; the badge simply stays hidden meanwhile.
+      .catch(() => chunk.forEach((id) => requested.delete(id)));
+  }
+}
 
 const subscribe = (listener: () => void) => {
   listeners.add(listener);
@@ -36,13 +56,9 @@ export function useRequestSeasonCounts(media: MediaWithDetails[]) {
       : [];
     if (ids.length === 0) return;
     ids.forEach((id) => requested.add(id));
-    getSeasonCountsAction(ids)
-      .then((result) => {
-        Object.entries(result).forEach(([id, count]) => counts.set(Number(id), count));
-        listeners.forEach((listener) => listener());
-      })
-      // Allow a retry on a later render; the badge simply stays hidden meanwhile.
-      .catch(() => ids.forEach((id) => requested.delete(id)));
+    // Effects of one render run together: the first to queue schedules the call.
+    if (queue.length === 0) queueMicrotask(flush);
+    queue.push(...ids);
   }, [key]);
 }
 

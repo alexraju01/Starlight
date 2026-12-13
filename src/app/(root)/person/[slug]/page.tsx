@@ -9,6 +9,15 @@ import ExpandableText from '@/components/ui/ExpandableText';
 import { jsonLdString } from '@/utils/mediaPage';
 import { buildPersonJsonLd, buildPersonMetadata, getPersonOrNotFound } from '@/utils/personPage';
 
+/**
+ * Cached at Vercel's edge and re-rendered at most once a day. No pages are built ahead of
+ * time: each one is rendered on its first visit, then served from the cache.
+ */
+export const revalidate = 86400;
+export async function generateStaticParams() {
+  return [];
+}
+
 interface PageProps {
   params: Promise<{ slug: string }>;
 }

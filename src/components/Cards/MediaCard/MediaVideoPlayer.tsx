@@ -27,36 +27,28 @@ const COVER_SIZE = { height: COVER_HEIGHT, width: `calc(${COVER_HEIGHT} * 16 / 9
 
 /** YouTube can report PLAYING while its play button is still up: reveal after this much playback (s). */
 const REVEAL_AFTER_PLAYED_S = 0.5;
-/** Give up waiting for the API script (e.g. blocked by a content blocker). */
-const API_TIMEOUT_MS = 15_000;
 
-/** Loads the YouTube IFrame API once; never resolves if it's blocked. */
+/** The YouTube IFrame API, loaded once and shared by every player. */
+let youTubeAPI: Promise<YTNamespace> | null = null;
+
+/**
+ * Loads the IFrame API script on first use. Every caller shares one promise (before, each
+ * hover started its own 100 ms polling timer). Never resolves if a blocker stops the script,
+ * which simply leaves the artwork showing.
+ */
 const loadYouTubeAPI = (): Promise<YTNamespace> => {
-  if (typeof window !== 'undefined' && window.YT?.Player) {
-    return Promise.resolve(window.YT);
-  }
-
-  return new Promise<YTNamespace>((resolve) => {
-    const existingScript = document.getElementById('youtube-sdk');
-
-    if (!existingScript) {
-      const tag = document.createElement('script');
-      tag.id = 'youtube-sdk';
-      tag.src = 'https://www.youtube.com/iframe_api';
-      const firstScriptTag = document.getElementsByTagName('script')[0];
-      firstScriptTag.parentNode?.insertBefore(tag, firstScriptTag);
-    }
-
-    const startedAt = Date.now();
-    const checkYT = setInterval(() => {
-      if (window.YT?.Player) {
-        clearInterval(checkYT);
-        resolve(window.YT);
-      } else if (Date.now() - startedAt > API_TIMEOUT_MS) {
-        clearInterval(checkYT);
-      }
-    }, 100);
-  });
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  return (youTubeAPI ??= new Promise<YTNamespace>((resolve) => {
+    const previous = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      previous?.();
+      if (window.YT) resolve(window.YT);
+    };
+    const script = document.createElement('script');
+    script.src = 'https://www.youtube.com/iframe_api';
+    script.async = true;
+    document.head.appendChild(script);
+  }));
 };
 
 /** Muted, chrome-free YouTube trailer that fades in over the artwork once it's really playing. */

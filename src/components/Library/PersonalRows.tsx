@@ -1,12 +1,12 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 import MediaCard from '@/components/Cards/MediaCard';
 import RowSlider from '@/components/Media/RowSlider/RowSlider';
 import SectionHeading from '@/components/Navigation/SectionHeading';
 import { buttonClass } from '@/components/ui/buttonStyles';
+import Link from '@/components/ui/IntentLink';
 import { MEDIA_COLUMNS } from '@/constants/breakpoints';
 import { ROUTES } from '@/constants/route';
 import { MediaProvider } from '@/context/MediaContext';
@@ -14,8 +14,8 @@ import { usePreferences, useRecentlyViewed } from '@/hooks/useLibrary';
 import { useRequestSeasonCounts } from '@/hooks/useSeasonCounts';
 import { MediaWithDetails } from '@/types/global';
 import { MediaMode } from '@/types/mediaMode';
-import { asMedia, recentlyViewed, sameTitle, setHistoryEnabled } from '@/utils/library';
-import { displayName } from '@/utils/media';
+import { recentlyViewed, sameTitle, setHistoryEnabled } from '@/utils/library';
+import { asMedia, displayName } from '@/utils/media';
 import { getRecommendationsAction } from '@/utils/serverActions/media';
 
 /** A row of mixed movies and shows: each card gets its own type (hover trailer, link). */

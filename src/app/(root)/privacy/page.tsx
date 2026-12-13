@@ -1,9 +1,9 @@
 import { Metadata } from 'next';
-import Link from 'next/link';
 
 import PageHeader from '@/components/Layout/PageHeader';
 import PrivacySettings from '@/components/Library/PrivacySettings';
 import SectionHeading from '@/components/Navigation/SectionHeading';
+import Link from '@/components/ui/IntentLink';
 import { ROUTES } from '@/constants/route';
 import { SITE_NAME } from '@/constants/site';
 

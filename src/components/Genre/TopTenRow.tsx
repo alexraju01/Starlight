@@ -1,10 +1,10 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
 import { useState } from 'react';
 
 import SectionHeading from '@/components/Navigation/SectionHeading';
+import Link from '@/components/ui/IntentLink';
 import ScrollRow from '@/components/ui/ScrollRow';
 import { SegmentedButtons } from '@/components/ui/Segmented';
 import { ROUTES } from '@/constants/route';

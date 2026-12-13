@@ -1,5 +1,4 @@
-import Link from 'next/link';
-
+import Link from '@/components/ui/IntentLink';
 import { ROUTES } from '@/constants/route';
 import { MovieWithLogos } from '@/types/global';
 import { formatMonthYear } from '@/utils/format';

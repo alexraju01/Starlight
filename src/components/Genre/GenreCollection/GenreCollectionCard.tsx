@@ -1,6 +1,6 @@
 import Image from 'next/image';
-import Link from 'next/link';
 
+import Link from '@/components/ui/IntentLink';
 import { ROUTES } from '@/constants/route';
 import { GenreWithMovies } from '@/types/genre';
 import { getImageUrl } from '@/utils/image/getImageUrl';

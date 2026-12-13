@@ -1,15 +1,9 @@
-import 'server-only';
-
-import { headers } from 'next/headers';
-
-/** Used when the visitor's country is unknown (local dev, or no geo header). */
+/** Pages are rendered for this country; also used when the visitor's country is unknown. */
 export const DEFAULT_REGION = 'GB';
 
-/** The visitor's country (ISO 3166-1, e.g. "GB"), from Vercel's geolocation header. */
-export async function getViewerRegion(): Promise<string> {
-  const country = (await headers()).get('x-vercel-ip-country')?.toUpperCase();
-  return country && /^[A-Z]{2}$/.test(country) ? country : DEFAULT_REGION;
-}
+/** ISO 3166-1 alpha-2 country code, e.g. "GB". */
+export const isRegionCode = (value: unknown): value is string =>
+  typeof value === 'string' && /^[A-Z]{2}$/.test(value);
 
 const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
 
