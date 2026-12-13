@@ -16,15 +16,14 @@ import {
   TvAggregateCastMember,
   WatchOptions,
 } from '@/types';
-import { APIResponse, MediaWithDetails, TVShow } from '@/types/global';
+import { APIResponse, MediaWithDetails } from '@/types/global';
 
 import { TTL, fetchData } from './fetchData';
 import { getImageUrl } from './image/getImageUrl';
 import { interleave } from './interleave';
 import { logError } from './logger';
-import { getMediaDate, mediaKey } from './media';
+import { asMedia, getMediaDate, mediaKey, toListItem } from './media';
 import { normaliseCredits, pickKnownFor } from './personCredits';
-import { getTvSeasons } from './serverActions/tvSeason';
 
 import type { TmdbPersonResponse, TmdbPersonSearchResult } from '@/types/person';
 import type { Episode, SeasonDetails } from '@/types/seasons';
@@ -32,19 +31,6 @@ import type { TmdbWatchProvider, TmdbWatchRegion } from '@/types/watch';
 
 const toGenreMap = (genres: Genre[]): Record<number, string> =>
   Object.fromEntries(genres.map(({ id, name }) => [id, name]));
-
-/**
- * Tags list results as TV. Season counts aren't included in lists and are no longer looked up
- * here (one request per show made cold pages ~4x slower): cards load them after rendering,
- * see `useSeasonCounts`.
- */
-async function attachTvSeasonData<T extends TVShow>(items: T[]): Promise<MediaWithDetails[]> {
-  return items.map((item) => ({
-    ...item,
-    media_type: MediaMode.TV,
-    genre_ids: item.genre_ids ?? [],
-  }));
-}
 
 /** TMDB discover parameters for each sort option. */
 function sortQuery(mediaMode: MediaMode, sort: SortOption): Record<string, string | number> {
@@ -124,16 +110,15 @@ async function withCollagePosters(genre: Genre, seen: Set<number>): Promise<Genr
   }
 }
 
-/** Tags list results with their media type (TV shows also get their season count). */
-const withMediaType = (
-  mediaMode: MediaMode,
-  results: APIResponse['results'],
-): Promise<MediaWithDetails[]> =>
-  mediaMode === MediaMode.TV
-    ? attachTvSeasonData(results as TVShow[])
-    : Promise.resolve(
-        results.map((item) => ({ ...item, media_type: mediaMode })) as MediaWithDetails[],
-      );
+/**
+ * List results as cards: tagged with their media type and cut down to the fields a card
+ * reads (they're sent to the browser). TV season counts aren't in lists: cards load them
+ * after rendering, see `useSeasonCounts`.
+ */
+const withMediaType = (mediaMode: MediaMode, results: APIResponse['results']): MediaWithDetails[] =>
+  results.map((item) =>
+    asMedia(toListItem({ ...item, media_type: mediaMode } as MediaWithDetails)),
+  );
 
 export const api = {
   media: {
@@ -155,7 +140,7 @@ export const api = {
             (item.media_type === 'movie' || item.media_type === 'tv') &&
             (item.poster_path || item.backdrop_path),
         )
-        .map((item) => ({ ...item, genre_ids: item.genre_ids ?? [] }));
+        .map((item) => asMedia(toListItem(item as MediaWithDetails)));
     },
 
     getMedia: async (
@@ -181,16 +166,14 @@ export const api = {
         cache: { type: 'revalidate', seconds: TTL.HOUR },
       });
 
-      const [movies, tvShows] = await Promise.all([
-        withMediaType(
-          MediaMode.MOVIE,
-          results.filter((item) => item.media_type === MediaMode.MOVIE),
-        ),
-        withMediaType(
-          MediaMode.TV,
-          results.filter((item) => item.media_type === MediaMode.TV),
-        ),
-      ]);
+      const movies = withMediaType(
+        MediaMode.MOVIE,
+        results.filter((item) => item.media_type === MediaMode.MOVIE),
+      );
+      const tvShows = withMediaType(
+        MediaMode.TV,
+        results.filter((item) => item.media_type === MediaMode.TV),
+      );
 
       const byKey = new Map([...movies, ...tvShows].map((item) => [mediaKey(item), item]));
       return results.flatMap((item) => byKey.get(mediaKey(item)) ?? []);
@@ -253,13 +236,8 @@ export const api = {
           cache: { type: 'revalidate', seconds: TTL.DAY },
         });
 
-        if (details) {
-          details.media_type = mediaMode;
-          if (mediaMode === MediaMode.TV) {
-            details.number_of_seasons =
-              details.number_of_seasons ?? (await getTvSeasons(Number(id))) ?? undefined;
-          }
-        }
+        // Details responses include `number_of_seasons` for shows.
+        details.media_type = mediaMode;
         return details;
       } catch (error) {
         logError(`getOneMedia ${mediaMode}/${id}`, error);
