@@ -1,6 +1,5 @@
-import Link from 'next/link';
-
 import { buttonClass } from '@/components/ui/buttonStyles';
+import Link from '@/components/ui/IntentLink';
 import { ROUTES } from '@/constants/route';
 
 const COMPACT = 'h-[36px] gap-[6px] px-[14px] text-[13px]';

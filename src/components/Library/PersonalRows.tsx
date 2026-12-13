@@ -1,12 +1,12 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 import MediaCard from '@/components/Cards/MediaCard';
 import RowSlider from '@/components/Media/RowSlider/RowSlider';
 import SectionHeading from '@/components/Navigation/SectionHeading';
 import { buttonClass } from '@/components/ui/buttonStyles';
+import Link from '@/components/ui/IntentLink';
 import { MEDIA_COLUMNS } from '@/constants/breakpoints';
 import { ROUTES } from '@/constants/route';
 import { MediaProvider } from '@/context/MediaContext';

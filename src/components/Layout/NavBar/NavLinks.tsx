@@ -2,9 +2,9 @@
 
 import clsx from 'clsx';
 import { Clapperboard, House, LayoutGrid, Tv, Users } from 'lucide-react';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+import Link from '@/components/ui/IntentLink';
 import { links } from '@/constants';
 
 const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {

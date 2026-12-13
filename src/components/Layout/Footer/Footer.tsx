@@ -1,8 +1,8 @@
 import clsx from 'clsx';
 import Image from 'next/image';
-import Link from 'next/link';
 
 import Logo from '@/components/Layout/NavBar/Logo';
+import Link from '@/components/ui/IntentLink';
 import { QUICK_GENRES, links } from '@/constants';
 import { ROUTES } from '@/constants/route';
 import { SITE_NAME } from '@/constants/site';

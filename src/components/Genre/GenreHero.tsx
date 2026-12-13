@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import Image from 'next/image';
-import Link from 'next/link';
 
+import Link from '@/components/ui/IntentLink';
 import { ROUTES } from '@/constants/route';
 import { MediaWithDetails } from '@/types/global';
 import { MediaMode } from '@/types/mediaMode';

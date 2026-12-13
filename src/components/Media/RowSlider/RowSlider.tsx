@@ -1,10 +1,10 @@
 'use client';
 
 import { ChevronRight } from 'lucide-react';
-import Link from 'next/link';
 
 import SectionHeading from '@/components/Navigation/SectionHeading';
 import ArrowButton from '@/components/ui/ArrowButton';
+import Link from '@/components/ui/IntentLink';
 import { Breakpoint } from '@/constants/breakpoints';
 import { useResponsiveItems } from '@/hooks/useResponsiveItems';
 import { useSliderPaging } from '@/hooks/useSliderPaging';

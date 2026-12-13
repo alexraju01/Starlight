@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
-import Link from 'next/link';
 
+import Link from '@/components/ui/IntentLink';
 import { ROUTES } from '@/constants/route';
 import { Season } from '@/types/seasons';
 import { formatYear, pluralize } from '@/utils/format';

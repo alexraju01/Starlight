@@ -2,9 +2,9 @@
 
 import clsx from 'clsx';
 import { Info, Loader2, Play, Volume2, VolumeX, X } from 'lucide-react';
-import Link from 'next/link';
 
 import { buttonClass } from '@/components/ui/buttonStyles';
+import Link from '@/components/ui/IntentLink';
 
 import type { Route } from 'next';
 

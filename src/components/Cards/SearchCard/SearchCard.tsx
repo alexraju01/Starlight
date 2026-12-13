@@ -3,10 +3,10 @@
 import clsx from 'clsx';
 import { ArrowRight, ImageOff, Star } from 'lucide-react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import PersonAvatar from '@/components/Media/CastContainer/PersonAvatar';
+import Link from '@/components/ui/IntentLink';
 import { ROUTES } from '@/constants/route';
 import { PersonSummary } from '@/types';
 import { MediaWithDetails } from '@/types/global';

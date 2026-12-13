@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import { X } from 'lucide-react';
-import Link from 'next/link';
 
+import Link from '@/components/ui/IntentLink';
 import SearchBox from '@/components/ui/SearchBox/SearchBox';
 import { QUICK_GENRES } from '@/constants';
 import { ROUTES } from '@/constants/route';

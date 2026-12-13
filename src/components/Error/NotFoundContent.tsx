@@ -1,8 +1,7 @@
-import Link from 'next/link';
-
 import MediaGrid from '@/components/Media/MediaGrid';
 import SectionHeading from '@/components/Navigation/SectionHeading';
 import { ghostButton, primaryButton } from '@/components/ui/buttonStyles';
+import Link from '@/components/ui/IntentLink';
 import SearchBox from '@/components/ui/SearchBox/SearchBox';
 import { api } from '@/utils/api';
 

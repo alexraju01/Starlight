@@ -1,8 +1,8 @@
 import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
-import Link from 'next/link';
 
 import PersonAvatar from '@/components/Media/CastContainer/PersonAvatar';
+import Link from '@/components/ui/IntentLink';
 import ScrollRow from '@/components/ui/ScrollRow';
 import { ROUTES } from '@/constants/route';
 import { TrendingCast } from '@/types';

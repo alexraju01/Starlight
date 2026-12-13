@@ -1,7 +1,8 @@
 import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { FaQuestionCircle } from 'react-icons/fa';
+
+import Link from '@/components/ui/IntentLink';
 
 import type { Route } from 'next';
 

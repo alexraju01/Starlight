@@ -1,12 +1,12 @@
 'use client';
 
 import { SearchX } from 'lucide-react';
-import Link from 'next/link';
 import { useState } from 'react';
 
 import LoadMore from '@/components/Media/LoadMore';
 import MediaGrid from '@/components/Media/MediaGrid';
 import { buttonClass } from '@/components/ui/buttonStyles';
+import Link from '@/components/ui/IntentLink';
 import { SegmentedButtons } from '@/components/ui/Segmented';
 import { useLoadMore } from '@/hooks/useLoadMore';
 import { MediaWithDetails } from '@/types/global';

@@ -1,7 +1,7 @@
 import clsx from 'clsx';
-import Link from 'next/link';
 
 import DragScrollList from '@/components/ui/DragScrollList';
+import Link from '@/components/ui/IntentLink';
 import { ROUTES } from '@/constants/route';
 import { Season } from '@/types/seasons';
 

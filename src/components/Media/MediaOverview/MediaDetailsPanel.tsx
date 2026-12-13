@@ -1,10 +1,10 @@
 import { ChevronDown, Star } from 'lucide-react';
 import Image from 'next/image';
-import Link from 'next/link';
 
 import SaveButton from '@/components/Library/SaveButton';
 import { buttonClass } from '@/components/ui/buttonStyles';
 import ExpandableText from '@/components/ui/ExpandableText';
+import Link from '@/components/ui/IntentLink';
 import { ROUTES } from '@/constants/route';
 import { MediaMode } from '@/types';
 import { MediaWithDetails } from '@/types/global';

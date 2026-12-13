@@ -1,12 +1,12 @@
 'use client';
 
 import { BookmarkPlus } from 'lucide-react';
-import Link from 'next/link';
 import { useState } from 'react';
 
 import MediaGrid from '@/components/Media/MediaGrid';
 import GridSkeleton from '@/components/Skeletons/GridSkeleton';
 import { buttonClass } from '@/components/ui/buttonStyles';
+import Link from '@/components/ui/IntentLink';
 import { SegmentedButtons } from '@/components/ui/Segmented';
 import { useMyList } from '@/hooks/useLibrary';
 import { MediaMode } from '@/types/mediaMode';

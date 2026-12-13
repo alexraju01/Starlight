@@ -1,7 +1,7 @@
 import Image from 'next/image';
-import Link from 'next/link';
 
 import SectionHeading from '@/components/Navigation/SectionHeading';
+import Link from '@/components/ui/IntentLink';
 import ScrollRow from '@/components/ui/ScrollRow';
 import { ROUTES } from '@/constants/route';
 import { PersonCredit } from '@/types';

@@ -1,10 +1,10 @@
 'use client';
 
 import { RotateCw, TriangleAlert } from 'lucide-react';
-import Link from 'next/link';
 import { useEffect } from 'react';
 
 import { ghostButton, primaryButton } from '@/components/ui/buttonStyles';
+import Link from '@/components/ui/IntentLink';
 import { logError } from '@/utils/logger';
 
 export default function Error({

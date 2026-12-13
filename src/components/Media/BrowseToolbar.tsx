@@ -1,7 +1,7 @@
 import clsx from 'clsx';
-import Link from 'next/link';
 
 import DragScrollList from '@/components/ui/DragScrollList';
+import Link from '@/components/ui/IntentLink';
 import { SegmentedLinks } from '@/components/ui/Segmented';
 import { DEFAULT_SORT, SORT_OPTIONS, SortOption } from '@/constants/browse';
 import { Genre } from '@/types';

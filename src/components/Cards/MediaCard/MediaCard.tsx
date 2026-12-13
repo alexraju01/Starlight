@@ -1,9 +1,9 @@
 'use client';
 
 import clsx from 'clsx';
-import Link from 'next/link';
 
 import SaveButton from '@/components/Library/SaveButton';
+import Link from '@/components/ui/IntentLink';
 import { ROUTES } from '@/constants/route';
 import { useMediaContext } from '@/context/MediaContext';
 import { useHoverPreview } from '@/hooks/useHoverPreview';

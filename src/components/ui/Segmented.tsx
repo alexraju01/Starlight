@@ -1,5 +1,6 @@
 import clsx from 'clsx';
-import Link from 'next/link';
+
+import Link from '@/components/ui/IntentLink';
 
 import type { Route } from 'next';
 
