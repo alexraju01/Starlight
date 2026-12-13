@@ -14,8 +14,7 @@ import { MediaMode } from '@/types/mediaMode';
 import { formatYear } from '@/utils/format';
 import { getImageUrl } from '@/utils/image/getImageUrl';
 import { displayName, getMediaDate, mediaKey } from '@/utils/media';
-import { searchMediaAction } from '@/utils/serverActions/media';
-import { searchPeopleAction } from '@/utils/serverActions/person';
+import { getSearchSuggestionsAction } from '@/utils/serverActions/media';
 
 import type { Route } from 'next';
 
@@ -31,9 +30,6 @@ interface Props {
   /** Navbar: a wider panel anchored to the field's right edge on desktop. */
   alignRight?: boolean;
 }
-
-const MAX_RESULTS = 5;
-const MAX_PEOPLE = 3;
 
 export const optionId = (listboxId: string, index: number) => `${listboxId}-option-${index}`;
 
@@ -69,10 +65,10 @@ export default function SearchCard({
     // Ignore responses for a query the user has already changed.
     let cancelled = false;
 
-    // Titles and people in parallel; if only the people search fails, titles still show.
-    Promise.all([searchMediaAction(trimmedQuery), searchPeopleAction(trimmedQuery).catch(() => [])])
-      .then(([results, people]) => {
-        if (!cancelled) setState({ query: trimmedQuery, results, people, status: 'done' });
+    // One request for titles and people, already cut to what the dropdown shows.
+    getSearchSuggestionsAction(trimmedQuery)
+      .then(({ titles, people }) => {
+        if (!cancelled) setState({ query: trimmedQuery, results: titles, people, status: 'done' });
       })
       .catch(() => {
         if (!cancelled) setState({ query: trimmedQuery, results: [], people: [], status: 'error' });
@@ -84,16 +80,8 @@ export default function SearchCard({
   }, [trimmedQuery]);
 
   const isLoading = state.query !== trimmedQuery || state.status === 'loading';
-  const results = useMemo(
-    () => (isLoading ? [] : state.results.slice(0, MAX_RESULTS)),
-    [isLoading, state.results],
-  );
-  // Only people with a photo: name-only matches ("Dune Landenberg" for "dune") are noise
-  // here; the People page search still finds everyone.
-  const people = useMemo(
-    () => (isLoading ? [] : state.people.filter((p) => p.profilePath).slice(0, MAX_PEOPLE)),
-    [isLoading, state.people],
-  );
+  const results = useMemo(() => (isLoading ? [] : state.results), [isLoading, state.results]);
+  const people = useMemo(() => (isLoading ? [] : state.people), [isLoading, state.people]);
   const seeAllHref = ROUTES.DISCOVER(trimmedQuery);
   const hasMatches = results.length + people.length > 0;
   // Option indexes: titles first, then people, then "See all".
