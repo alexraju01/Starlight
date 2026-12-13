@@ -1,3 +1,9 @@
+## [2.16.1](https://github.com/alexraju01/Starlight/compare/v2.16.0...v2.16.1) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* **memory:** load the YouTube API once and stop drag tracking on unmount ([8da7972](https://github.com/alexraju01/Starlight/commit/8da7972f25bb0cc6d4542e916fd306604efdffb6))
+
 ## [2.16.0](https://github.com/alexraju01/Starlight/compare/v2.15.1...v2.16.0) (2026-11-23)
 
 ### ✨ Features
