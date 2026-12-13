@@ -64,9 +64,14 @@ export default function DragScrollList({ className, style, ref, children, ...res
     gliding.current = null;
   };
 
+  // On unmount: stop a glide, and end a drag so its per-frame speed tracking stops too.
   useEffect(() => {
     const pending = frame;
-    return () => cancelAnimationFrame(pending.current);
+    const dragging = drag;
+    return () => {
+      cancelAnimationFrame(pending.current);
+      dragging.current = null;
+    };
   }, []);
 
   /** Ease from the current position to `target`, starting at `speed` (px/ms). */
