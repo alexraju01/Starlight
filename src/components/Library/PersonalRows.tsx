@@ -14,8 +14,8 @@ import { usePreferences, useRecentlyViewed } from '@/hooks/useLibrary';
 import { useRequestSeasonCounts } from '@/hooks/useSeasonCounts';
 import { MediaWithDetails } from '@/types/global';
 import { MediaMode } from '@/types/mediaMode';
-import { asMedia, recentlyViewed, sameTitle, setHistoryEnabled } from '@/utils/library';
-import { displayName } from '@/utils/media';
+import { recentlyViewed, sameTitle, setHistoryEnabled } from '@/utils/library';
+import { asMedia, displayName } from '@/utils/media';
 import { getRecommendationsAction } from '@/utils/serverActions/media';
 
 /** A row of mixed movies and shows: each card gets its own type (hover trailer, link). */

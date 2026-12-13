@@ -11,7 +11,8 @@ import { SegmentedButtons } from '@/components/ui/Segmented';
 import { useMyList } from '@/hooks/useLibrary';
 import { MediaMode } from '@/types/mediaMode';
 import { pluralize } from '@/utils/format';
-import { asMedia, myList } from '@/utils/library';
+import { myList } from '@/utils/library';
+import { asMedia } from '@/utils/media';
 
 type Filter = 'all' | MediaMode;
 

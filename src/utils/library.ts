@@ -1,5 +1,4 @@
-import { MediaWithDetails } from '@/types/global';
-import { MediaMode } from '@/types/mediaMode';
+import { ListItem } from '@/utils/media';
 import { preferences } from '@/utils/preferences';
 
 /**
@@ -8,40 +7,10 @@ import { preferences } from '@/utils/preferences';
  * `useSyncExternalStore`, kept in sync across tabs via the `storage` event.
  */
 
-/** What's stored per title: enough to render a media card without refetching. */
-export interface SavedTitle {
-  id: number;
-  media_type: MediaMode;
-  title?: string;
-  name?: string;
-  poster_path: string | null;
-  backdrop_path: string | null;
-  release_date?: string;
-  first_air_date?: string;
-  vote_average: number;
-  vote_count: number;
-  genre_ids: number[];
-  /** When it was saved / last viewed (ms). Newest first. */
+/** A title as the lists keep it: a card's fields, plus when it was saved or viewed (ms). */
+export interface SavedTitle extends ListItem {
   savedAt: number;
 }
-
-export const toSavedTitle = (media: MediaWithDetails): SavedTitle => ({
-  id: media.id,
-  media_type: media.media_type,
-  ...(media.media_type === MediaMode.MOVIE
-    ? { title: media.title, release_date: media.release_date }
-    : { name: media.name, first_air_date: media.first_air_date }),
-  poster_path: media.poster_path,
-  backdrop_path: media.backdrop_path,
-  vote_average: media.vote_average,
-  vote_count: media.vote_count,
-  // Details pages have `genres` (objects), lists have `genre_ids`.
-  genre_ids: media.genre_ids?.length ? media.genre_ids : (media.genres?.map((g) => g.id) ?? []),
-  savedAt: Date.now(),
-});
-
-/** Saved titles have all a card reads, so they render with the regular media components. */
-export const asMedia = (saved: SavedTitle) => saved as unknown as MediaWithDetails;
 
 export const sameTitle = (a: Pick<SavedTitle, 'id' | 'media_type'>, b: typeof a) =>
   a.id === b.id && a.media_type === b.media_type;
@@ -53,7 +22,8 @@ export interface ListStore {
   /** `null` on the server: the list is only known in the browser. */
   getSnapshot: () => SavedTitle[];
   getServerSnapshot: () => null;
-  add: (title: SavedTitle) => void;
+  /** Adds a title (or moves it to the front), stamped with the current time. */
+  add: (title: ListItem) => void;
   remove: (title: Pick<SavedTitle, 'id' | 'media_type'>) => void;
   clear: () => void;
   /** Saves the in-memory list to the browser (after the visitor agrees). */
@@ -113,7 +83,7 @@ function createListStore(key: string, max: number, canStore = () => true): ListS
     getServerSnapshot: () => null,
     add(title) {
       const current = cache ?? read();
-      write([title, ...current.filter((t) => !sameTitle(t, title))]);
+      write([{ ...title, savedAt: Date.now() }, ...current.filter((t) => !sameTitle(t, title))]);
     },
     remove(title) {
       write((cache ?? read()).filter((t) => !sameTitle(t, title)));

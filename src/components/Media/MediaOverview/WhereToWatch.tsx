@@ -1,16 +1,17 @@
+'use client';
+
 import { ExternalLink, MonitorPlay } from 'lucide-react';
 import Image from 'next/image';
 
 import SectionHeading from '@/components/Navigation/SectionHeading';
-import { WatchKind, WatchOptions } from '@/types';
+import { WatchKind } from '@/types';
 import { getImageUrl } from '@/utils/image/getImageUrl';
 import { providerSearchUrl } from '@/utils/watchLinks';
 
+import { useRegionalDetails } from './RegionalDetails';
+
 interface Props {
   title: string;
-  options: WatchOptions | null;
-  /** Country the options are for, e.g. "United Kingdom". */
-  regionLabel: string;
 }
 
 const KIND_LABEL: Record<WatchKind, string> = {
@@ -24,7 +25,8 @@ const KIND_LABEL: Record<WatchKind, string> = {
  * Streaming, free, rental and purchase options in the visitor's country. Each service opens
  * its own search for the title where we know one, otherwise the JustWatch page for it.
  */
-export default function WhereToWatch({ title, options, regionLabel }: Props) {
+export default function WhereToWatch({ title }: Props) {
+  const { watchOptions: options, regionLabel } = useRegionalDetails();
   return (
     <section
       id="where-to-watch"

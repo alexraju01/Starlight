@@ -1,11 +1,12 @@
 'use server';
 
 import { parseSort } from '@/constants/browse';
-import { GenreIds } from '@/types';
+import { GenreIds, WatchOptions } from '@/types';
 import { MediaWithDetails } from '@/types/global';
 import { MediaMode } from '@/types/mediaMode';
 import { api } from '@/utils/api';
 import { logError } from '@/utils/logger';
+import { isRegionCode } from '@/utils/region';
 
 import { MAX_PAGE, MAX_QUERY_LENGTH, isMediaMode, isPositiveInt } from './validate';
 
@@ -85,3 +86,14 @@ export async function getRecommendationsAction(
     return [];
   }
 }
+
+/** "Where to watch" in another country, for visitors outside the UK (pages are cached for the UK). */
+export async function getWatchOptionsAction(
+  mediaMode: MediaMode,
+  id: number,
+  region: string,
+): Promise<WatchOptions | null> {
+  if (!isMediaMode(mediaMode) || !isPositiveInt(id) || !isRegionCode(region)) return null;
+  return api.media.getWatchOptions(mediaMode, id, region);
+}
+

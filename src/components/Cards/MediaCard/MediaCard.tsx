@@ -8,7 +8,7 @@ import { ROUTES } from '@/constants/route';
 import { useMediaContext } from '@/context/MediaContext';
 import { useHoverPreview } from '@/hooks/useHoverPreview';
 import { MediaWithDetails } from '@/types/global';
-import { displayName, getMediaDate } from '@/utils/media';
+import { displayName, getMediaDate, toListItem } from '@/utils/media';
 
 import MediaCardInfo from './MediaCardInfo';
 import MediaVideoPlayer from './MediaVideoPlayer';
@@ -67,7 +67,7 @@ export default function MediaCard({ item, isLast = false }: Props) {
           <Link href={href} tabIndex={-1} aria-hidden="true" className="absolute inset-0 z-[1]" />
           {/* Above the trailer and its click-to-mute layer (z-40/50). */}
           <SaveButton
-            media={item}
+            title={toListItem(item)}
             variant="icon"
             className="absolute top-[8px] left-[8px] z-[60]"
           />
