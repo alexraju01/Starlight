@@ -1,3 +1,9 @@
+## [2.16.2](https://github.com/alexraju01/Starlight/compare/v2.16.1...v2.16.2) (2026-12-27)
+
+### 🐛 Bug Fixes
+
+* **api:** only show a 404 when TMDB says a title is missing ([0cf7987](https://github.com/alexraju01/Starlight/commit/0cf79878e2b777b896b59d88c8f6cebe59d30b41))
+
 ## [2.16.1](https://github.com/alexraju01/Starlight/compare/v2.16.0...v2.16.1) (2026-12-13)
 
 ### 🐛 Bug Fixes
