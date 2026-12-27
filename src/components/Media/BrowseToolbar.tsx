@@ -1,38 +1,29 @@
+'use client';
+
 import clsx from 'clsx';
+import { useSelectedLayoutSegment } from 'next/navigation';
 
 import DragScrollList from '@/components/ui/DragScrollList';
 import Link from '@/components/ui/IntentLink';
 import { SegmentedLinks } from '@/components/ui/Segmented';
-import { DEFAULT_SORT, SORT_OPTIONS, SortOption } from '@/constants/browse';
+import { SORT_OPTIONS } from '@/constants/browse';
 import { Genre } from '@/types';
-
-import type { Route } from 'next';
+import { browseHref } from '@/utils/browseHref';
+import { DEFAULT_VIEW, parseView } from '@/utils/browseView';
 
 interface Props {
   basePath: '/movie' | '/tv';
   genres: Genre[];
-  activeGenreId: number | null;
-  activeSort: SortOption;
 }
-
-/** Builds a filter URL, leaving defaults out so the plain page keeps a clean URL. */
-export const browseHref = (
-  basePath: Props['basePath'],
-  genreId: number | null,
-  sort: SortOption,
-): Route => {
-  const params = new URLSearchParams();
-  if (genreId) params.set('genre', String(genreId));
-  if (sort !== DEFAULT_SORT) params.set('sort', sort);
-  const query = params.toString();
-  return (query ? `${basePath}?${query}` : basePath) as Route;
-};
 
 const chip =
   'inline-flex h-[36px] shrink-0 items-center rounded-full border px-[16px] text-[14px] font-medium whitespace-nowrap transition-colors';
 
 /** Genre chips + sort control, as links: filtered views are shareable and server-rendered. */
-export default function BrowseToolbar({ basePath, genres, activeGenreId, activeSort }: Props) {
+export default function BrowseToolbar({ basePath, genres }: Props) {
+  // The layout around the results isn't re-rendered when a filter changes, so read it here.
+  const { filter, sort: activeSort } = parseView(useSelectedLayoutSegment() ?? DEFAULT_VIEW);
+  const activeGenreId = genres.find((g) => String(g.id) === filter)?.id ?? null;
   const genreChips = [{ id: null, name: 'All' }, ...genres];
 
   return (

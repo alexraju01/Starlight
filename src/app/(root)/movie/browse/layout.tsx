@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 
-import BrowseMediaPage, { BrowseSearchParams } from '@/components/Media/BrowseMediaPage';
+import BrowseLayout from '@/components/Media/BrowseLayout';
 import { SITE_NAME } from '@/constants/site';
 import { MediaMode } from '@/types/mediaMode';
 
@@ -22,13 +22,14 @@ export const metadata: Metadata = {
   ],
 };
 
-export default function MoviesPage({ searchParams }: { searchParams: BrowseSearchParams }) {
+export default function MoviesLayout({ children }: { children: React.ReactNode }) {
   return (
-    <BrowseMediaPage
+    <BrowseLayout
       mediaMode={MediaMode.MOVIE}
       heading="Movies"
-      searchParams={searchParams}
       tagline="Discover blockbusters, hidden gems, and timeless classics — all in one place."
-    />
+    >
+      {children}
+    </BrowseLayout>
   );
 }
