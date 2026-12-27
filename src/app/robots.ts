@@ -7,9 +7,9 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      // Search results are thin, endless variations of other pages. (`/_next/` must stay
-      // crawlable: Google needs the JS/CSS to render pages.)
-      disallow: '/discover?',
+      // Search results and filtered views (?genre=, ?sort=, ?type=) are variations of other
+      // pages. (`/_next/` must stay crawlable: Google needs the JS/CSS to render pages.)
+      disallow: ['/discover?', '/movie?', '/tv?', '/genre/*?'],
     },
     // The index lists every other sitemap.
     sitemap: `${SITE_URL}/sitemap.xml`,
