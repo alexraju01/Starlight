@@ -18,7 +18,7 @@ import {
 } from '@/types';
 import { APIResponse, MediaWithDetails } from '@/types/global';
 
-import { TTL, fetchData } from './fetchData';
+import { FetchError, TTL, fetchData } from './fetchData';
 import { getImageUrl } from './image/getImageUrl';
 import { interleave } from './interleave';
 import { logError } from './logger';
@@ -31,6 +31,17 @@ import type { TmdbWatchProvider, TmdbWatchRegion } from '@/types/watch';
 
 const toGenreMap = (genres: Genre[]): Record<number, string> =>
   Object.fromEntries(genres.map(({ id, name }) => [id, name]));
+
+/**
+ * For lookups behind a cached page: null (so the 404 page) only when TMDB says the item doesn't
+ * exist. Anything else is rethrown: errors aren't cached, whereas a 404 caused by a brief TMDB
+ * outage or rate limit would stay up for a day.
+ */
+function nullIfMissing(context: string, error: unknown): null {
+  logError(context, error);
+  if (error instanceof FetchError && error.status === 404) return null;
+  throw error;
+}
 
 /** TMDB discover parameters for each sort option. */
 function sortQuery(mediaMode: MediaMode, sort: SortOption): Record<string, string | number> {
@@ -218,8 +229,7 @@ export const api = {
           ),
         };
       } catch (error) {
-        logError(`getSeason ${showId}/${seasonNumber}`, error);
-        return null;
+        return nullIfMissing(`getSeason ${showId}/${seasonNumber}`, error);
       }
     },
 
@@ -240,8 +250,7 @@ export const api = {
         details.media_type = mediaMode;
         return details;
       } catch (error) {
-        logError(`getOneMedia ${mediaMode}/${id}`, error);
-        return null;
+        return nullIfMissing(`getOneMedia ${mediaMode}/${id}`, error);
       }
     },
 
@@ -530,8 +539,7 @@ export const api = {
           },
         };
       } catch (error) {
-        logError(`person.get ${id}`, error);
-        return null;
+        return nullIfMissing(`person.get ${id}`, error);
       }
     },
   },

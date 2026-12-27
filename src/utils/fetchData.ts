@@ -82,7 +82,7 @@ async function safeParseJson(response: Response): Promise<unknown> {
   }
 }
 
-class FetchError extends Error {
+export class FetchError extends Error {
   constructor(
     public status: number,
     public statusText: string,
