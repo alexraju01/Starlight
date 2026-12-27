@@ -18,7 +18,7 @@ async function pickSpotlight(casts: Awaited<ReturnType<typeof api.person.getTren
     .flatMap((title) => title.cast.map((member) => ({ member, title })))
     .sort((a, b) => b.member.popularity - a.member.popularity)[0];
   if (!top) return null;
-  const person = await api.person.get(top.member.id);
+  const person = await api.person.get(top.member.id).catch(() => null);
   return person ? { person, title: top.title, character: top.member.character } : null;
 }
 

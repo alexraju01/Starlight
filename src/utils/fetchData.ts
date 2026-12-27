@@ -9,10 +9,13 @@ type FetchDataOptions = {
 };
 type CachePolicy = { type: 'no-store' } | { type: 'revalidate'; seconds: number };
 
-/** Cache lifetimes (seconds) for `revalidate` policies. */
+/**
+ * Cache lifetimes (seconds) for `revalidate` policies. A page is re-rendered as often as its
+ * shortest-lived request, including those of the 404 page, which is part of every route.
+ */
 export const TTL = {
-  TEN_MINUTES: 60 * 10,
   HOUR: 60 * 60,
+  SIX_HOURS: 60 * 60 * 6,
   DAY: 60 * 60 * 24,
   WEEK: 60 * 60 * 24 * 7,
 } as const;
@@ -82,7 +85,7 @@ async function safeParseJson(response: Response): Promise<unknown> {
   }
 }
 
-class FetchError extends Error {
+export class FetchError extends Error {
   constructor(
     public status: number,
     public statusText: string,

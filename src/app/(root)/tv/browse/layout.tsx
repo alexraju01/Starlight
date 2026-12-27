@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 
-import BrowseMediaPage, { BrowseSearchParams } from '@/components/Media/BrowseMediaPage';
+import BrowseLayout from '@/components/Media/BrowseLayout';
 import { SITE_NAME } from '@/constants/site';
 import { MediaMode } from '@/types/mediaMode';
 
@@ -22,13 +22,14 @@ export const metadata: Metadata = {
   ],
 };
 
-export default function TVPage({ searchParams }: { searchParams: BrowseSearchParams }) {
+export default function TVLayout({ children }: { children: React.ReactNode }) {
   return (
-    <BrowseMediaPage
+    <BrowseLayout
       mediaMode={MediaMode.TV}
       heading="TV Shows"
-      searchParams={searchParams}
       tagline="Binge-worthy series, critically acclaimed dramas, and fan-favorite shows."
-    />
+    >
+      {children}
+    </BrowseLayout>
   );
 }
