@@ -76,7 +76,8 @@ client component ──► server action (src/utils/serverActions/*) ──► a
   are public HTTP endpoints. They validate every argument with `serverActions/validate.ts` before
   calling `api`.
 - **Caching** uses Next's fetch cache with the `TTL` constants in `fetchData.ts`: search 1 hour,
-  home rows 6 hours, lists/details/genres 1 day, TV season counts 7 days. A page is re-rendered as
+  home rows 6 hours, lists 1 day, genres and TV season counts 7 days. Data shown on one page only
+  (details, credits, watch options) uses `with-page`: stored in the page, not a second time. A page is re-rendered as
   often as its shortest-lived request – including those of the 404 page, which is in every route.
 - **Errors** are reported through `logError` (`utils/logger.ts`) – the one place to plug in an
   error-tracking service.

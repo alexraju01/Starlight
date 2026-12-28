@@ -219,7 +219,7 @@ export const api = {
           }
         >('3', `tv/${showId}/season/${seasonNumber}`, {
           disablePage: true,
-          cache: { type: 'revalidate', seconds: TTL.DAY },
+          cache: { type: 'with-page' },
         });
         // Drop each episode's crew and guest-star lists: large, and not shown.
         return {
@@ -243,7 +243,7 @@ export const api = {
           query: {
             append_to_response: mediaMode === MediaMode.TV ? 'content_ratings' : 'release_dates',
           },
-          cache: { type: 'revalidate', seconds: TTL.DAY },
+          cache: { type: 'with-page' },
         });
 
         // Details responses include `number_of_seasons` for shows.
@@ -265,7 +265,7 @@ export const api = {
           const { cast } = await fetchData<{ cast: TvAggregateCastMember[] }>(
             '3',
             `tv/${id}/aggregate_credits`,
-            { cache: { type: 'revalidate', seconds: TTL.DAY } },
+            { cache: { type: 'with-page' } },
           );
           return {
             cast: cast.map((person) => ({
@@ -282,7 +282,7 @@ export const api = {
         const { cast, crew } = await fetchData<{ cast: CastMember[]; crew: CrewMember[] }>(
           '3',
           `movie/${id}/credits`,
-          { cache: { type: 'revalidate', seconds: TTL.DAY } },
+          { cache: { type: 'with-page' } },
         );
         return {
           cast: cast.map((person) => ({
@@ -323,7 +323,7 @@ export const api = {
         const { results } = await fetchData<{ results: Record<string, TmdbWatchRegion> }>(
           '3',
           `${mediaMode}/${id}/watch/providers`,
-          { disablePage: true, cache: { type: 'revalidate', seconds: TTL.DAY } },
+          { disablePage: true, cache: { type: 'with-page' } },
         );
         const country = results?.[region];
         if (!country) return null;
@@ -387,14 +387,14 @@ export const api = {
 
     getSliderData: async (mediaMode: MediaMode, endpoint: string): Promise<MediaWithDetails[]> => {
       const { results } = await fetchData<APIResponse>('3', endpoint, {
-        cache: { type: 'revalidate', seconds: TTL.DAY },
+        cache: { type: 'with-page' },
       });
 
       return withMediaType(mediaMode, results);
     },
 
     /**
-     * Whether TMDB has recommendations for a title. Same request (and cache entry) as the
+     * Whether TMDB has recommendations for a title. Same request as the
      * recommendations slider, but without the per-show season lookups, so it's cheap to await.
      */
     hasRecommendations: async (mediaMode: MediaMode, id: number): Promise<boolean> => {
@@ -403,7 +403,7 @@ export const api = {
           '3',
           `${mediaMode}/${id}/recommendations`,
           {
-            cache: { type: 'revalidate', seconds: TTL.DAY },
+            cache: { type: 'with-page' },
           },
         );
         return results.length > 0;
@@ -516,7 +516,7 @@ export const api = {
         const raw = await fetchData<TmdbPersonResponse>('3', `person/${id}`, {
           disablePage: true,
           query: { append_to_response: 'combined_credits,external_ids' },
-          cache: { type: 'revalidate', seconds: TTL.DAY },
+          cache: { type: 'with-page' },
         });
         const credits = normaliseCredits(raw.combined_credits.cast, raw.combined_credits.crew);
         const { imdb_id, instagram_id, wikidata_id } = raw.external_ids;
