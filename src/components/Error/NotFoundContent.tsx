@@ -4,6 +4,7 @@ import { ghostButton, primaryButton } from '@/components/ui/buttonStyles';
 import Link from '@/components/ui/IntentLink';
 import SearchBox from '@/components/ui/SearchBox/SearchBox';
 import { api } from '@/utils/api';
+import { TTL } from '@/utils/fetchData';
 
 import NotFoundPath from './NotFoundPath';
 
@@ -11,9 +12,10 @@ const TRENDING_COUNT = 10;
 
 /** Body of the 404 page: message, search, ways out, and something worth watching. */
 export default async function NotFoundContent() {
+  // A week: this is part of every route, so a shorter time would re-render every page sooner.
   // Best effort: the page must still render if TMDB is unavailable.
   const [trending, genresMap] = await Promise.all([
-    api.media.getTrendingAll().catch(() => []),
+    api.media.getTrendingAll(TTL.WEEK).catch(() => []),
     api.genre
       .getAllGenres()
       .then((g) => g.genresMap)

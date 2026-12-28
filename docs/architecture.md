@@ -51,7 +51,7 @@ folder (e.g. every react-icons component). `types/index.ts` is the exception: ty
 - **Filters live in the URL.** `/movie?genre=28&sort=top_rated`, `/genre/drama?type=tv` and
   `/discover?search=…` are shareable and work with back/forward.
 - **Pages are cached.** Everything except `/discover` is served from Vercel's cache and re-rendered
-  at most once a day (home: 6 hours). Reading `searchParams`, `cookies()` or `headers()` in a page
+  at most once a day (title, season and person pages: once a week; home: 6 hours). Reading `searchParams`, `cookies()` or `headers()` in a page
   or layout makes it render on every request, which uses up the hosting limits. So `next.config.ts`
   rewrites filter URLs to cached routes (`/movie?genre=28` → `/movie/browse/28-popular`, see
   `utils/browseView.ts`), and the filter bars read the current view in the browser.
@@ -76,7 +76,8 @@ client component ──► server action (src/utils/serverActions/*) ──► a
   are public HTTP endpoints. They validate every argument with `serverActions/validate.ts` before
   calling `api`.
 - **Caching** uses Next's fetch cache with the `TTL` constants in `fetchData.ts`: search 1 hour,
-  home rows 6 hours, lists/details/genres 1 day, TV season counts 7 days. A page is re-rendered as
+  home rows 6 hours, lists 1 day, genres and TV season counts 7 days. Data shown on one page only
+  (details, credits, watch options) uses `with-page`: stored in the page, not a second time. A page is re-rendered as
   often as its shortest-lived request – including those of the 404 page, which is in every route.
 - **Errors** are reported through `logError` (`utils/logger.ts`) – the one place to plug in an
   error-tracking service.

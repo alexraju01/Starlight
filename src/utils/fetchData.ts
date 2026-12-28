@@ -7,7 +7,15 @@ type FetchDataOptions = {
   cache?: CachePolicy;
   query?: Record<string, string | number | boolean>;
 };
-type CachePolicy = { type: 'no-store' } | { type: 'revalidate'; seconds: number };
+/**
+ * `with-page`: not stored on its own, only as part of the cached page that shows it. For data one
+ * page uses: storing the response as well would double the writes to Vercel's cache, which are
+ * limited. Unlike `no-store`, it doesn't make the page render on every request.
+ */
+type CachePolicy =
+  | { type: 'no-store' }
+  | { type: 'with-page' }
+  | { type: 'revalidate'; seconds: number };
 
 /**
  * Cache lifetimes (seconds) for `revalidate` policies. A page is re-rendered as often as its
@@ -26,6 +34,8 @@ const resolveCacheOptions = (cache?: CachePolicy): RequestInit => {
   if (!cache || cache.type === 'no-store') {
     return { cache: 'no-store' };
   }
+  // Next's default when a request says nothing about caching.
+  if (cache.type === 'with-page') return {};
   return {
     next: { revalidate: cache.seconds },
   };

@@ -11,10 +11,10 @@ import { buildSeasonJsonLd, buildSeasonMetadata, getSeasonOrNotFound } from '@/u
 import { orderSeasons } from '@/utils/seasons';
 
 /**
- * Cached at Vercel's edge and re-rendered at most once a day. No pages are built ahead of
+ * Cached at Vercel's edge and re-rendered at most once a week. No pages are built ahead of
  * time: each one is rendered on its first visit, then served from the cache.
  */
-export const revalidate = 86400;
+export const revalidate = 604800;
 export async function generateStaticParams() {
   return [];
 }

@@ -9,8 +9,12 @@ import { api } from './api';
 import { TTL, fetchData } from './fetchData';
 import { slugify } from './stringUtils';
 
-/** Movie and TV sitemaps, 20 titles each: the 2,000 best-known movies and shows. */
-export const MEDIA_SITEMAP_PAGES = 100;
+/**
+ * Movie and TV sitemaps, 20 titles each: the 500 best-known movies and 500 best-known shows.
+ * Kept short because each new page a crawler opens is saved to Vercel's cache, and those
+ * writes have a monthly limit.
+ */
+export const MEDIA_SITEMAP_PAGES = 25;
 
 const SITEMAP_TYPES = { movies: MediaMode.MOVIE, tv: MediaMode.TV } as const;
 
