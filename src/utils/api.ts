@@ -35,7 +35,7 @@ const toGenreMap = (genres: Genre[]): Record<number, string> =>
 /**
  * For lookups behind a cached page: null (so the 404 page) only when TMDB says the item doesn't
  * exist. Anything else is rethrown: errors aren't cached, whereas a 404 caused by a brief TMDB
- * outage or rate limit would stay up for a day.
+ * outage or rate limit would stay up for a week.
  */
 function nullIfMissing(context: string, error: unknown): null {
   logError(context, error);
@@ -172,9 +172,9 @@ export const api = {
     },
 
     /** This week's trending movies and shows together, in TMDB's trending order. */
-    getTrendingAll: async (): Promise<MediaWithDetails[]> => {
+    getTrendingAll: async (seconds: number = TTL.DAY): Promise<MediaWithDetails[]> => {
       const { results } = await fetchData<APIResponse>('3', 'trending/all/week', {
-        cache: { type: 'revalidate', seconds: TTL.DAY },
+        cache: { type: 'revalidate', seconds },
       });
 
       const movies = withMediaType(
@@ -547,7 +547,7 @@ export const api = {
   genre: {
     getGenres: async (mediaMode: MediaMode) => {
       const data = await fetchData<GenreResponse>('3', `genre/${mediaMode}/list`, {
-        cache: { type: 'revalidate', seconds: TTL.DAY },
+        cache: { type: 'revalidate', seconds: TTL.WEEK },
       });
 
       return { genres: data.genres, genresMap: toGenreMap(data.genres) };
